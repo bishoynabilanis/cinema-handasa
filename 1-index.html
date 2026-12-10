@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سينما الهندسة</title>
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سينما الهندسة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0f17">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎬 سينما الهندسة</h1>
+  <div class="bar">
+    <label class="btn">＋ ملفات<input id="file" type="file" accept="video/*,audio/*" multiple hidden></label>
+    <button class="btn" id="dlBtn">⬇ تحميل برابط</button>
+    <select id="plFilter"></select>
+  </div>
+  <div id="storage" class="muted"></div>
+</header>
+
+<main>
+  <section id="jobs"></section>
+  <section id="list"></section>
+  <p id="empty" class="muted" hidden>المكتبة فاضية. ضيف ملفات أو حمّل من رابط مباشر.</p>
+</main>
+
+<section id="player" hidden>
+  <button id="close" class="btn">✕ رجوع</button>
+  <div id="stage"></div>
+  <div id="title"></div>
+  <div id="seekrow"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+  <div class="ctrl">
+    <button id="back" class="big">⟲15</button>
+    <button id="play" class="big">▶</button>
+    <button id="fwd" class="big">15⟳</button>
+  </div>
+  <div class="opts">
+    <label>السرعة <select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+    <label>مؤقت النوم <select id="sleep"><option value="0">بدون</option><option value="15">15 د</option><option value="30">30 د</option><option value="60">60 د</option></select></label>
+    <label><input type="checkbox" id="audioOnly"> صوت فقط (وضع السيارة)</label>
+  </div>
+</section>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlForm">
+    <p>تحميل من رابط مباشر (روابط تملكها أو من قنواتك فقط)</p>
+    <input id="dlUrl" type="url" placeholder="https://..." required dir="ltr">
+    <input id="dlName" placeholder="الاسم">
+    <p class="muted">لازم السيرفر يسمح بالتحميل من المتصفح (CORS). لو فشل، نزّل الملف بالطريقة العادية وضيفه من "ملفات".</p>
+    <div><button class="btn" value="go">ابدأ</button> <button class="btn" value="cancel" formnovalidate>إلغاء</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body></html>
